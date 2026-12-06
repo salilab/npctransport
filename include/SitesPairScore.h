@@ -1,6 +1,6 @@
 /**
- *  \file SitesPairScore.h
- *  \brief A Score on the distance between a pair of particles.
+ *  \file IMP/npctransport/SitesPairScore.h
+ *  \brief A score for interactions between sites on a pair of particles.
  *
  *  Copyright 2007-2026 IMP Inventors. All rights reserved.
  */
@@ -79,28 +79,31 @@ class IMPNPCTRANSPORTEXPORT SitesPairScore
      between the bead spheres, and the sum of interactions between
      specific interactions sites of each bead.
 
-     If \sigma{0} and \sigma{1} are positive, the attractive force
-     between pairs of sites at an optimal orientation (sites facing
+     If \f$\sigma_0\f$ and \f$\sigma_1\f$ are positive, the attractive
+     force between pairs of sites at an optimal orientation (sites facing
      each other) depends on their distance x. The attraction force
-     magnitude is k*x when x<=0.5*range and k*(range-x) when x is
-     between 0.5*range and range.  When site0 is rotated by \sigma <
-     \sigma{0}, this force decays further by a factor
-     (cos{\sigma}-cos{\sigma}0)/(1.0-cos{\sigma0}). The force decays
-     similarly when site1 is rotated by \sigma < \sigma{1}.  The
-     maximal potential energy difference due to such pair of
-     interacting sites is:
-       max\DELTA{U}_{site_site} = 0.25 * k * range^2 [kcal/mol]
+     magnitude is \f$k x\f$ when \f$x \le 0.5\,\mathrm{range}\f$ and
+     \f$k (\mathrm{range} - x)\f$ when x is between
+     \f$0.5\,\mathrm{range}\f$ and \f$\mathrm{range}\f$. When site0 is
+     rotated by \f$\sigma < \sigma_0\f$, this force decays further by a
+     factor \f$(\cos\sigma - \cos\sigma_0)/(1 - \cos\sigma_0)\f$. The
+     force decays similarly when site1 is rotated by
+     \f$\sigma < \sigma_1\f$. The maximal potential energy difference
+     due to such pair of interacting sites (in kcal/mol) is:
+       \f[\max \Delta U_{\mathrm{site-site}} = 0.25\,k\,\mathrm{range}^2\f]
 
      If sigma0_deg or sigma1_deg are non-positive, the attractive
      force between pairs of sites within the attraction range is a
-     constant k, and the maximal interaction energy is instead:
-       max\DELTA{U}_{site-site} = k * range [kCal/mol]
+     constant k, and the maximal interaction energy (in kcal/mol) is instead:
+       \f[\max \Delta U_{\mathrm{site-site}} = k\,\mathrm{range}\f]
 
      In addition to site-site interaction, there is a constant
      attractive force k_nonspec_attraction between the sphere surfaces
      up to a range range_nonspec_attraction, with maximal energy
-     contribution:
-       max\DELTA{U}_{non-specific} = 0.5 * k_nonspec_attraction * range_nonspec_attraction [kcal/mol]
+     contribution (in kcal/mol):
+       \f[\max \Delta U_{\mathrm{non-specific}} = 0.5\,
+          k_{\mathrm{nonspec\_attraction}}\,
+          \mathrm{range}_{\mathrm{nonspec\_attraction}}\f]
 
      Note that for a specific pair of particles, each particle might have
      a different reference frame (rigid body translation and rotation),
